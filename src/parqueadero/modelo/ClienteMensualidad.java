@@ -10,4 +10,9 @@ public class ClienteMensualidad extends Cliente {
     public void pagar(double valor) {
         // Clientes mensualidad no pagan por evento; no-op
     }
+
+    @Override
+    public boolean esMensualidad() {
+        return true;
+    }
 }

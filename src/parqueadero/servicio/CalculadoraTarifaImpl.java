@@ -2,7 +2,6 @@ package parqueadero.servicio;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
 
 public class CalculadoraTarifaImpl implements CalculadoraTarifa {
@@ -15,22 +14,13 @@ public class CalculadoraTarifaImpl implements CalculadoraTarifa {
             horas = horas + 1;
         }
 
-        double valor;
-        if (registro.tipo.equals("CARRO")) {
-            valor = horas * 4000;
-        } else if (registro.tipo.equals("MOTO")) {
-            valor = horas * 2000;
-        } else if (registro.tipo.equals("BICICLETA")) {
-            valor = horas * 500;
-        } else {
-            valor = 0;
-        }
+        double valor = horas * registro.tipoVehiculo.getTarifaHora();
 
         if (registro.cliente.isEstudiante()) {
             valor = valor - (valor * 0.10);
         }
 
-        boolean esMensualidad = registro.cliente instanceof ClienteMensualidad;
+        boolean esMensualidad = registro.cliente.esMensualidad();
         if (esMensualidad) {
             valor = 0;
         }

@@ -1,6 +1,5 @@
 package parqueadero.servicio;
 
-import java.time.Duration;
 import java.time.LocalDateTime;
 
 import parqueadero.modelo.Cliente;
@@ -31,38 +30,25 @@ public class ParqueaderoService {
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
         String identificador = vehiculo.getIdentificador();
+        String tipo = vehiculo.getNombre();
+        int cupos = vehiculo.getCupoMaximo();
 
-        int cupos;
-        switch (vehiculo.getTipo()) {
-            case "CARRO":
-                cupos = 2;
-                break;
-            case "MOTO":
-                cupos = 3;
-                break;
-            case "BICICLETA":
-                cupos = 5;
-                break;
-            default:
-                System.out.println("Tipo de vehiculo no soportado: " + vehiculo.getTipo());
-                return;
-        }
-
-        if (repositorio.contarActivosPorTipo(vehiculo.getTipo()) >= cupos) {
-            System.out.println("No hay cupo para " + vehiculo.getTipo() + " (" + identificador + ")");
+        if (repositorio.contarActivosPorTipo(tipo) >= cupos) {
+            System.out.println("No hay cupo para " + tipo + " (" + identificador + ")");
             System.out.println();
             return;
         }
 
         Registro registro = new Registro();
         registro.identificador = identificador;
-        registro.tipo = vehiculo.getTipo();
+        registro.tipo = tipo;
+        registro.tipoVehiculo = vehiculo;
         registro.cliente = cliente;
         registro.horaEntrada = hora;
         registro.activo = true;
         repositorio.guardar(registro);
 
-        impresor.imprimirEntrada(vehiculo.getTipo(), identificador, cliente.getNombre(), hora);
+        impresor.imprimirEntrada(tipo, identificador, cliente.getNombre(), hora);
     }
 
     public void registrarSalida(String identificador, LocalDateTime hora, String medioPago) {

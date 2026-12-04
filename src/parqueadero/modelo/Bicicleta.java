@@ -22,4 +22,19 @@ public class Bicicleta extends Vehiculo {
     public String getIdentificador() {
         return codigoFicha;
     }
+
+    @Override
+    public double getTarifaHora() {
+        return 500;
+    }
+
+    @Override
+    public int getCupoMaximo() {
+        return 5;
+    }
+
+    @Override
+    public String getEtiquetaReporte() {
+        return "Bicicletas";
+    }
 }

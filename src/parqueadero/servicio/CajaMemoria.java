@@ -1,47 +1,41 @@
 package parqueadero.servicio;
 
+import java.util.List;
 import java.util.Locale;
 
 public class CajaMemoria implements Caja {
 
-    private double totalEfectivo = 0;
-    private double totalTarjeta = 0;
-    private double totalNequi = 0;
-    private int consecutivoNequi = 1000;
+    private final List<MedioPago> medios;
+
+    public CajaMemoria(List<MedioPago> medios) {
+        this.medios = medios;
+    }
 
     @Override
     public Pago procesar(String medioPago, double valor) {
-        switch (medioPago) {
-            case "EFECTIVO":
-                totalEfectivo = totalEfectivo + valor;
-                return new Pago(true, valor, "");
-            case "TARJETA":
-                double valorConRecargo = valor + (valor * 0.03);
-                totalTarjeta = totalTarjeta + valorConRecargo;
-                return new Pago(true, valorConRecargo, "");
-            case "NEQUI":
-                consecutivoNequi++;
-                String referencia = "NEQUI-" + consecutivoNequi;
-                totalNequi = totalNequi + valor;
-                return new Pago(true, valor, referencia);
-            default:
-                return new Pago(false, valor, "");
+        for (MedioPago medio : medios) {
+            if (medio.getNombre().equals(medioPago)) {
+                return medio.procesar(valor);
+            }
         }
+        return new Pago(false, valor, "");
     }
 
     @Override
     public void imprimirCierre() {
-        double total = totalEfectivo + totalTarjeta + totalNequi;
+        double total = 0;
         System.out.println("======= CIERRE DE CAJA =======");
-        System.out.println("Efectivo: " + formatear(totalEfectivo));
-        System.out.println("Tarjeta:  " + formatear(totalTarjeta));
-        System.out.println("Nequi:    " + formatear(totalNequi));
-        System.out.println("Total:    " + formatear(total));
+        for (MedioPago medio : medios) {
+            double valor = medio.getTotal();
+            total = total + valor;
+            System.out.println(String.format(Locale.ROOT, "%-10s%s", medio.getEtiquetaCierre() + ": ", formatear(valor)));
+        }
+        System.out.println(String.format(Locale.ROOT, "%-10s%s", "Total: ", formatear(total)));
         System.out.println("==============================");
         System.out.println();
-        totalEfectivo = 0;
-        totalTarjeta = 0;
-        totalNequi = 0;
+        for (MedioPago medio : medios) {
+            medio.reiniciar();
+        }
     }
 
     private String formatear(double valor) {
