@@ -9,12 +9,31 @@ import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Moto;
 import parqueadero.roles.Administrador;
 import parqueadero.roles.Taquillero;
+import parqueadero.repositorio.Repositorio;
+import parqueadero.repositorio.RepositorioMemoria;
+import parqueadero.notificacion.Notificador;
+import parqueadero.notificacion.NotificadorCorreo;
+import parqueadero.servicio.Caja;
+import parqueadero.servicio.CajaMemoria;
+import parqueadero.servicio.CalculadoraTarifa;
+import parqueadero.servicio.CalculadoraTarifaImpl;
+import parqueadero.servicio.ImpresorTiquete;
+import parqueadero.servicio.ImpresorTiqueteImpl;
 import parqueadero.servicio.ParqueaderoService;
+import parqueadero.servicio.ReporteMensual;
+import parqueadero.servicio.ReporteMensualImpl;
 
 public class Main {
 
     public static void main(String[] args) {
-        ParqueaderoService servicio = new ParqueaderoService();
+        Repositorio repositorio = new RepositorioMemoria();
+        Notificador notificador = new NotificadorCorreo();
+        CalculadoraTarifa calculadora = new CalculadoraTarifaImpl();
+        Caja caja = new CajaMemoria();
+        ImpresorTiquete impresor = new ImpresorTiqueteImpl();
+        ReporteMensual reporte = new ReporteMensualImpl();
+
+        ParqueaderoService servicio = new ParqueaderoService(repositorio, notificador, calculadora, caja, impresor, reporte);
         Taquillero taquillero = new Taquillero("Pedro", servicio);
         Administrador administrador = new Administrador("Laura", servicio);
 
