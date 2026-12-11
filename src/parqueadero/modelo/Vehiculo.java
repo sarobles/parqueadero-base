@@ -17,4 +17,8 @@ public class Vehiculo {
     public String getTipo() {
         return tipo;
     }
+
+    public String getIdentificador() {
+        return placa;
+    }
 }

@@ -10,11 +10,7 @@ public class Bicicleta extends Vehiculo {
     }
 
     @Override
-    public String getPlaca() {
-        throw new UnsupportedOperationException("Las bicicletas no tienen placa");
-    }
-
-    public String getCodigoFicha() {
+    public String getIdentificador() {
         return codigoFicha;
     }
 }

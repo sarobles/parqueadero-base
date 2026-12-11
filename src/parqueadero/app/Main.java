@@ -7,6 +7,9 @@ import parqueadero.modelo.Carro;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Moto;
+import parqueadero.modelo.Camioneta;
+import parqueadero.notificacion.NotificadorCorreo;
+import parqueadero.repositorio.RepositorioMemoria;
 import parqueadero.roles.Administrador;
 import parqueadero.roles.Taquillero;
 import parqueadero.servicio.ParqueaderoService;
@@ -14,7 +17,7 @@ import parqueadero.servicio.ParqueaderoService;
 public class Main {
 
     public static void main(String[] args) {
-        ParqueaderoService servicio = new ParqueaderoService();
+        ParqueaderoService servicio = new ParqueaderoService(new RepositorioMemoria(), new NotificadorCorreo());
         Taquillero taquillero = new Taquillero("Pedro", servicio);
         Administrador administrador = new Administrador("Laura", servicio);
 
@@ -34,6 +37,8 @@ public class Main {
         taquillero.registrarSalida("B-07", LocalDateTime.of(2026, 11, 27, 12, 0), "TARJETA");
         taquillero.registrarSalida("DEF456", LocalDateTime.of(2026, 11, 27, 17, 0), "EFECTIVO");
         taquillero.registrarSalida("ZZZ000", LocalDateTime.of(2026, 11, 27, 17, 5), "EFECTIVO");
+        taquillero.registrarEntrada(new Camioneta("JKL321"), jorge, LocalDateTime.of(2026, 11, 27, 13, 0));
+        taquillero.registrarSalida("JKL321", LocalDateTime.of(2026, 11, 27, 15, 30), "DAVIPLATA");
 
         administrador.cerrarCaja();
         administrador.generarReporteMensual();

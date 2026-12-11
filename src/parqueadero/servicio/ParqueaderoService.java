@@ -11,20 +11,20 @@ import parqueadero.repositorio.RepositorioMemoria;
 
 public class ParqueaderoService {
 
-    private RepositorioMemoria repositorio = new RepositorioMemoria();
-    private NotificadorCorreo notificador = new NotificadorCorreo();
-    private CalculadoraTarifa calculadora = new CalculadoraTarifa();
-    private Caja caja = new Caja();
-    private ImpresorTiquete impresor = new ImpresorTiquete();
-    private ReporteMensual reporte = new ReporteMensual();
+    private final RepositorioMemoria repositorio;
+    private final NotificadorCorreo notificador;
+    private final CalculadoraTarifa calculadora = new CalculadoraTarifa();
+    private final Caja caja = new Caja();
+    private final ImpresorTiquete impresor = new ImpresorTiquete();
+    private final ReporteMensual reporte = new ReporteMensual();
+
+    public ParqueaderoService(RepositorioMemoria repositorio, NotificadorCorreo notificador) {
+        this.repositorio = repositorio;
+        this.notificador = notificador;
+    }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
-        String identificador;
-        if (vehiculo instanceof Bicicleta) {
-            identificador = ((Bicicleta) vehiculo).getCodigoFicha();
-        } else {
-            identificador = vehiculo.getPlaca();
-        }
+        String identificador = vehiculo.getIdentificador();
 
         int cupos;
         switch (vehiculo.getTipo()) {
@@ -36,6 +36,9 @@ public class ParqueaderoService {
                 break;
             case "BICICLETA":
                 cupos = 5;
+                break;
+            case "CAMIONETA":
+                cupos = 1;
                 break;
             default:
                 System.out.println("Tipo de vehiculo no soportado: " + vehiculo.getTipo());

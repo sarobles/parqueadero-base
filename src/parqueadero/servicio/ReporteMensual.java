@@ -11,6 +11,7 @@ public class ReporteMensual {
         int carros = 0;
         int motos = 0;
         int bicicletas = 0;
+        int camionetas = 0;
         double ingresos = 0;
         for (Registro r : registros) {
             if (r.tipo.equals("CARRO")) {
@@ -19,6 +20,8 @@ public class ReporteMensual {
                 motos++;
             } else if (r.tipo.equals("BICICLETA")) {
                 bicicletas++;
+            } else if (r.tipo.equals("CAMIONETA")) {
+                camionetas++;
             }
             if (!r.activo) {
                 ingresos = ingresos + r.valor;
@@ -28,6 +31,7 @@ public class ReporteMensual {
         System.out.println("Carros:     " + carros);
         System.out.println("Motos:      " + motos);
         System.out.println("Bicicletas: " + bicicletas);
+        System.out.println("Camionetas: " + camionetas);
         System.out.println("Ingresos:   " + formatear(ingresos));
         System.out.println("==============================");
         System.out.println();

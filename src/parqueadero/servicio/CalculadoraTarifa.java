@@ -34,6 +34,8 @@ public class CalculadoraTarifa {
             valor = horas * 2000;
         } else if (registro.tipo.equals("BICICLETA")) {
             valor = horas * 500;
+        } else if (registro.tipo.equals("CAMIONETA")) {
+            valor = horas * 5000;
         } else {
             valor = 0;
         }

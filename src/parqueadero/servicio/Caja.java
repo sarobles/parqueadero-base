@@ -19,7 +19,9 @@ public class Caja {
     private double totalEfectivo = 0;
     private double totalTarjeta = 0;
     private double totalNequi = 0;
+    private double totalDaviplata = 0;
     private int consecutivoNequi = 1000;
+    private int consecutivoDaviplata = 2000;
 
     public Pago procesar(String medioPago, double valor) {
         switch (medioPago) {
@@ -35,23 +37,30 @@ public class Caja {
                 String referencia = "NEQUI-" + consecutivoNequi;
                 totalNequi = totalNequi + valor;
                 return new Pago(true, valor, referencia);
+            case "DAVIPLATA":
+                consecutivoDaviplata++;
+                String daviplataRef = "DAVIPLATA-" + consecutivoDaviplata;
+                totalDaviplata = totalDaviplata + valor;
+                return new Pago(true, valor, daviplataRef);
             default:
                 return new Pago(false, valor, "");
         }
     }
 
     public void imprimirCierre() {
-        double total = totalEfectivo + totalTarjeta + totalNequi;
+        double total = totalEfectivo + totalTarjeta + totalNequi + totalDaviplata;
         System.out.println("======= CIERRE DE CAJA =======");
         System.out.println("Efectivo: " + formatear(totalEfectivo));
         System.out.println("Tarjeta:  " + formatear(totalTarjeta));
         System.out.println("Nequi:    " + formatear(totalNequi));
+        System.out.println("Daviplata: " + formatear(totalDaviplata));
         System.out.println("Total:    " + formatear(total));
         System.out.println("==============================");
         System.out.println();
         totalEfectivo = 0;
         totalTarjeta = 0;
         totalNequi = 0;
+        totalDaviplata = 0;
     }
 
     private String formatear(double valor) {
